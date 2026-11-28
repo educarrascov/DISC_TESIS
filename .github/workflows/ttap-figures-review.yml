@@ -1,0 +1,53 @@
+name: Check manuscript plots from public data
+on:
+  push:
+    branches: [verificacion/figuras-ttap-20261128]
+permissions:
+  contents: read
+jobs:
+  plots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /Resuelto_Paper/20261128_Figuras_1_a_9_del_manuscrito.ipynb
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install plotting dependencies
+        run: pip install numpy pandas 'matplotlib>=3.7' geopandas shapely pyogrio pyproj ipython nbformat pillow pypdf
+      - name: Render all nine with the unmodified defaults apart from interactive display
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import nbformat
+          from pypdf import PdfReader
+          from PIL import Image
+          import json
+          p=Path('Resuelto_Paper/20261128_Figuras_1_a_9_del_manuscrito.ipynb')
+          nb=nbformat.read(p,as_version=4)
+          nbformat.validate(nb)
+          ns={}
+          cells=[c for c in nb.cells if c.cell_type=='code']
+          exec(compile(cells[0].source,str(p),'exec'),ns)
+          ns['SHOW']=False
+          for c in cells[1:]: exec(compile(c.source,str(p),'exec'),ns)
+          o=Path('figuras_TTAP_revision')
+          assert len(list(o.glob('Fig*.pdf')))==len(list(o.glob('Fig*.png')))==9
+          for f in o.glob('Fig*.pdf'):
+              assert len(PdfReader(f).pages)==1
+              with Image.open(f.with_suffix('.png')) as im:
+                  assert im.width>1400 and im.height>1400
+          print('Verified nine PDF/PNG pairs; source cohorts and routes checked by notebook.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TTAP-figuras-revisadas
+          path: figuras_TTAP_revision/
+          retention-days: 7
