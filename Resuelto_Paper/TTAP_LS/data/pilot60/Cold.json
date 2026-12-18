@@ -1,0 +1,75 @@
+{
+  "method": "Cold",
+  "budget": 60.0,
+  "stop": "returned",
+  "wall_including_cleanup": 59.66461518400001,
+  "events": [
+    {
+      "event": "ready",
+      "version": "1.8.0",
+      "rows": 15899,
+      "columns": 96142,
+      "signature": "d5be6274cc7c6e94ea36da42b478608e4fa449bbfa133763c932df40a612c6b2",
+      "initial": null,
+      "prepare": 0.9011909060000107,
+      "received": 0.0
+    },
+    {
+      "event": "incumbent",
+      "source": "callback_bound",
+      "sec": 54.64678884600005,
+      "score": 0.30214110447652043,
+      "received": 54.64697683500003
+    },
+    {
+      "event": "incumbent",
+      "source": "return",
+      "sec": 59.648796393,
+      "score": 0.30214110447652043,
+      "selected": [
+        4,
+        14,
+        20,
+        56,
+        82,
+        139,
+        182,
+        221,
+        407,
+        430,
+        433,
+        444,
+        453,
+        496,
+        506,
+        532,
+        684,
+        873,
+        7336,
+        7372,
+        7380,
+        7399,
+        7442,
+        7899,
+        7928,
+        7999,
+        87342,
+        87370,
+        87403,
+        96138
+      ],
+      "received": 59.648959114000036
+    },
+    {
+      "event": "finish",
+      "sec": 59.64894988100002,
+      "elapsed": 59.64240895099999,
+      "status": "HighsModelStatus.kTimeLimit",
+      "run": "HighsStatus.kWarning",
+      "nodes": 0,
+      "bound": 0.5876251361342666,
+      "optimal": false,
+      "received": 59.64920912100001
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+Total potential mission value: 37.833333333333336
+======================================================================
+SCENARIO CONFIGURATION
+======================================================================
+Scenario name     : GPS_7areas_6helos_30tasks
+Demand nodes      : 7
+Active nodes      : ['Base', 'A', 'B', 'C', 'D', 'E', 'F', 'G']
+Helicopters       : 6
+Tasks             : 30
+Figures directory : figures_ttap_GPS/GPS_7areas_6helos_30tasks_primary_three_methods
+
+Tasks per node:
+
+Task-to-node assignment:
+
+Fleet:
+
+Construyendo red de estados exacta...
+
+H1: 204 estados | 427 arcos
+H2: 44 estados | 79 arcos
+H3: 1,835 estados | 6,863 arcos
+H4: 289 estados | 549 arcos
+H5: 11,372 estados | 79,451 arcos
+H6: 2,125 estados | 8,773 arcos
+
+Total arcos/variables binarias: 96,142
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+@{"event": "ready", "version": "1.8.0", "rows": 15899, "columns": 96142, "signature": "d5be6274cc7c6e94ea36da42b478608e4fa449bbfa133763c932df40a612c6b2", "initial": {"score": 0.5160779921750199, "selected": [0, 12, 20, 56, 78, 138, 174, 217, 405, 428, 431, 437, 448, 501, 510, 571, 760, 1365, 2470, 2662, 3674, 3959, 5376, 7354, 7373, 7383, 7421, 7462, 7888, 7920, 7992, 8898, 12306, 18270, 32469, 42196, 64452, 71735, 78645, 80847, 85042, 86153, 87054, 87162, 87231, 87366, 87374, 87434, 87673, 87992, 88793, 96070]}, "prepare": 1.2235675109999988}
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [4e-07, 5e-02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+14772 rows, 95015 cols, 270309 nonzeros  0s
+13364 rows, 92647 cols, 270429 nonzeros  3s
+
+MIP start solution is feasible, objective value is -0.516077992175
+@{"event": "incumbent", "source": "callback_bound", "sec": 3.7204982430000086, "score": 0.5160779921750199}
+
+Solving MIP model with:
+   13364 rows
+   92647 cols (92647 binary, 0 integer, 0 implied int., 0 continuous)
+   270429 nonzeros
+MIP-Timing:          10 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   -104.7318367    -0.5160779922      Large        0      0      0         0    10.0s
+         0       0         0   0.00%   -0.5885571789   -0.5160779922     14.04%        0      0      5     40722    42.2s
+         0       0         0   0.00%   -0.5877393494   -0.5160779922     13.89%      137     11      5     41708    47.3s
+         0       0         0   0.00%   -0.5874594412   -0.5160779922     13.83%      139     12     95     42367    53.4s
+         0       0         0   0.00%   -0.5874594412   -0.5160779922     13.83%      184     19     95     42597    59.3s
+         0       0         0   0.00%   -0.5874594412   -0.5160779922     13.83%      186     20     95     42597    59.6s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      -0.516077992175
+  Dual bound        -0.587459441174
+  Gap               13.83% (tolerance: 0%)
+  P-D integral      6419.62580648
+  Solution status   feasible
+                    -0.516077992175 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            59.56 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     42597 (total)
+                    0 (strong br.)
+                    1875 (separation)
+                    0 (heuristics)
+@{"event": "incumbent", "source": "return", "sec": 59.61844632499998, "score": 0.5160779921750199, "selected": [0, 12, 20, 56, 78, 138, 174, 217, 405, 428, 431, 437, 448, 501, 510, 571, 760, 1365, 2470, 2662, 3674, 3959, 5376, 7354, 7373, 7383, 7421, 7462, 7888, 7920, 7992, 8898, 12306, 18270, 32469, 42196, 64452, 71735, 78645, 80847, 85042, 86153, 87054, 87162, 87231, 87366, 87374, 87434, 87673, 87992, 88793, 96070]}
+@{"event": "finish", "sec": 59.618580974999986, "elapsed": 59.61214999700002, "status": "HighsModelStatus.kTimeLimit", "run": "HighsStatus.kWarning", "nodes": 0, "bound": 0.5874594411740083, "optimal": false}

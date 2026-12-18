@@ -1,0 +1,83 @@
+{
+  "rule": "density_operational",
+  "initial_Z": 0.5160779921750199,
+  "initial_N": 25,
+  "Z": 0.5792762584338571,
+  "tasks": 27,
+  "omitted": [
+    11,
+    23,
+    25
+  ],
+  "iterations": 10,
+  "candidates_tested_including_infeasible": 15118,
+  "seconds_constructor_and_improvement": 0.10601049899997861,
+  "history": [
+    {
+      "step": 0,
+      "move": "reoptimize_base_returns",
+      "Z": 0.5172083284407865,
+      "N": 25
+    },
+    {
+      "step": 1,
+      "move": "relocate",
+      "Z": 0.5396087755815847,
+      "N": 25
+    },
+    {
+      "step": 2,
+      "move": "relocate",
+      "Z": 0.5495022459599039,
+      "N": 25
+    },
+    {
+      "step": 3,
+      "move": "insert",
+      "Z": 0.5582958084694102,
+      "N": 26
+    },
+    {
+      "step": 4,
+      "move": "insert",
+      "Z": 0.5638412408859007,
+      "N": 27
+    },
+    {
+      "step": 5,
+      "move": "swap",
+      "Z": 0.5685319231485716,
+      "N": 27
+    },
+    {
+      "step": 6,
+      "move": "swap",
+      "Z": 0.5713384686820984,
+      "N": 27
+    },
+    {
+      "step": 7,
+      "move": "swap",
+      "Z": 0.5747841314972758,
+      "N": 27
+    },
+    {
+      "step": 8,
+      "move": "swap",
+      "Z": 0.5775372581470096,
+      "N": 27
+    },
+    {
+      "step": 9,
+      "move": "swap",
+      "Z": 0.5789560889121171,
+      "N": 27
+    },
+    {
+      "step": 10,
+      "move": "swap",
+      "Z": 0.5792762584338571,
+      "N": 27
+    }
+  ]
+}

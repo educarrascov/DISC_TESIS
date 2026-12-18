@@ -1,0 +1,16 @@
+{
+  "min_tasks": 0,
+  "objective": "max Z",
+  "scipy": "1.17.0",
+  "solver_seconds": 61.51583852099998,
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "code": 0,
+  "mip_gap": 0.0,
+  "mip_dual_bound_minimization": -0.5865262506582499,
+  "tasks": 28,
+  "Z": 0.5865262506582332,
+  "omitted": [
+    23,
+    25
+  ]
+}

@@ -1,0 +1,6 @@
+__pycache__/
+build/
+.ipynb_checkpoints/
+figures_ttap_GPS/
+new_ls/
+*.pyc

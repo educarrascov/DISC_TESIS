@@ -1,0 +1,82 @@
+Total potential mission value: 37.833333333333336
+======================================================================
+SCENARIO CONFIGURATION
+======================================================================
+Scenario name     : GPS_7areas_6helos_30tasks
+Demand nodes      : 7
+Active nodes      : ['Base', 'A', 'B', 'C', 'D', 'E', 'F', 'G']
+Helicopters       : 6
+Tasks             : 30
+Figures directory : figures_ttap_GPS/GPS_7areas_6helos_30tasks_primary_three_methods
+
+Tasks per node:
+
+Task-to-node assignment:
+
+Fleet:
+
+Construyendo red de estados exacta...
+
+H1: 204 estados | 427 arcos
+H2: 44 estados | 79 arcos
+H3: 1,835 estados | 6,863 arcos
+H4: 289 estados | 549 arcos
+H5: 11,372 estados | 79,451 arcos
+H6: 2,125 estados | 8,773 arcos
+
+Total arcos/variables binarias: 96,142
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+@{"event": "ready", "version": "1.8.0", "rows": 15899, "columns": 96142, "signature": "d5be6274cc7c6e94ea36da42b478608e4fa449bbfa133763c932df40a612c6b2", "initial": null, "prepare": 0.9011909060000107}
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [4e-07, 5e-02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+14772 rows, 95015 cols, 270309 nonzeros  0s
+13364 rows, 92647 cols, 270429 nonzeros  3s
+
+Solving MIP model with:
+   13364 rows
+   92647 cols (92647 binary, 0 integer, 0 implied int., 0 continuous)
+   270429 nonzeros
+MIP-Timing:          10 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   -104.7318367    inf                  inf        0      0      0         0    10.3s
+         0       0         0   0.00%   -0.5885571789   inf                  inf        0      0      5     40722    43.5s
+         0       0         0   0.00%   -0.58763363     inf                  inf       37      5     23     41684    49.3s
+@{"event": "incumbent", "source": "callback_bound", "sec": 54.64678884600005, "score": 0.30214110447652043}
+ C       0       0         0   0.00%   -0.58763363     -0.3021411045     94.49%       57      7     29     41816    54.7s
+         0       0         0   0.00%   -0.5876251361   -0.3021411045     94.49%       79     12     29     42407    59.6s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      -0.302141104477
+  Dual bound        -0.587625136134
+  Gap               94.49% (tolerance: 0%)
+  P-D integral      4.68070056656
+  Solution status   feasible
+                    -0.302141104477 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            59.60 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     42407 (total)
+                    0 (strong br.)
+                    1685 (separation)
+                    0 (heuristics)
+@{"event": "incumbent", "source": "return", "sec": 59.648796393, "score": 0.30214110447652043, "selected": [4, 14, 20, 56, 82, 139, 182, 221, 407, 430, 433, 444, 453, 496, 506, 532, 684, 873, 7336, 7372, 7380, 7399, 7442, 7899, 7928, 7999, 87342, 87370, 87403, 96138]}
+@{"event": "finish", "sec": 59.64894988100002, "elapsed": 59.64240895099999, "status": "HighsModelStatus.kTimeLimit", "run": "HighsStatus.kWarning", "nodes": 0, "bound": 0.5876251361342666, "optimal": false}
